@@ -5,6 +5,7 @@ import {
   TestimonialItem,
   calculateTestimonialSummary,
 } from "@/lib/default-data";
+import ScrollReveal3D from "@/components/ScrollReveal3D";
 
 interface StatsBarProps {
   stats: StatsConfig;
@@ -21,6 +22,7 @@ export default function StatsBar({ stats, testimonials }: StatsBarProps) {
       aria-label="Statistik & Kepuasan Pelanggan"
       className="relative z-20 -mt-6 sm:-mt-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
     >
+      <ScrollReveal3D>
       <div className="rounded-3xl bg-white border border-slate-200/90 shadow-[0_20px_50px_rgba(15,23,42,0.1)] p-5 sm:p-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 md:divide-x md:divide-slate-200">
           {/* Kolom 1: 500+ Pelanggan Aktif */}
@@ -94,6 +96,7 @@ export default function StatsBar({ stats, testimonials }: StatsBarProps) {
           </div>
         </div>
       </div>
+      </ScrollReveal3D>
     </section>
   );
 }

@@ -12,6 +12,8 @@ import {
 import { ContactLocationData, SiteSettings } from "@/lib/default-data";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackVisitorEvent } from "@/lib/site-service";
+import ScrollReveal3D from "@/components/ScrollReveal3D";
+import Tilt3DCard from "@/components/Tilt3DCard";
 
 interface LocationSectionProps {
   contact: ContactLocationData;
@@ -63,8 +65,13 @@ export default function LocationSection({
 
         {/* Grid 2 Kolom Proporsional: Kartu Dark Navy di Kiri & Mini Maps di Kanan */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Kolom Kiri: Kartu Info Berlatar Dark Navy */}
-          <div className="lg:col-span-5 relative flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#0f172a] via-[#13203b] to-[#1e293b] text-white p-6 sm:p-7 shadow-[0_18px_45px_rgba(15,23,42,0.16)] border border-slate-800 overflow-hidden">
+          {/* Kolom Kiri: Kartu Info Berlatar Dark Navy dengan Efek 3D Halus */}
+          <ScrollReveal3D className="lg:col-span-5">
+            <Tilt3DCard
+              maxTilt={6}
+              glareColor="rgba(34, 211, 238, 0.14)"
+              className="relative flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#0f172a] via-[#13203b] to-[#1e293b] text-white p-6 sm:p-7 shadow-[0_18px_45px_rgba(15,23,42,0.16)] border border-slate-800 overflow-hidden"
+            >
             {/* Aksen Glow Halus di Dalam Kartu */}
             <div className="pointer-events-none absolute -top-16 -right-16 h-44 w-44 rounded-full bg-[#1d4ed8]/25 blur-2xl" />
 
@@ -162,10 +169,11 @@ export default function LocationSection({
                 <span>Cek ODP</span>
               </a>
             </div>
-          </div>
+            </Tilt3DCard>
+          </ScrollReveal3D>
 
           {/* Kolom Kanan: Mini Maps dengan Top Bar Gelap SATSET.NET */}
-          <div className="lg:col-span-7 flex flex-col rounded-3xl overflow-hidden bg-slate-100 border border-slate-200 shadow-[0_18px_45px_rgba(15,23,42,0.1)] min-h-[300px] sm:min-h-[350px]">
+          <ScrollReveal3D delayMs={120} className="lg:col-span-7 flex flex-col rounded-3xl overflow-hidden bg-slate-100 border border-slate-200 shadow-[0_18px_45px_rgba(15,23,42,0.1)] min-h-[300px] sm:min-h-[350px]">
             {/* Top Bar Gelap Peta */}
             <div className="bg-[#0f172a] text-white px-5 py-3 flex items-center justify-between gap-3 border-b border-white/10">
               <div className="flex items-center gap-2.5 min-w-0">
@@ -197,7 +205,7 @@ export default function LocationSection({
                 allowFullScreen
               />
             </div>
-          </div>
+          </ScrollReveal3D>
         </div>
       </div>
     </section>

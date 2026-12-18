@@ -11,6 +11,8 @@ import {
   ZoomIn,
 } from "lucide-react";
 import { GalleryItem, SiteSettings } from "@/lib/default-data";
+import Tilt3DCard from "@/components/Tilt3DCard";
+import ScrollReveal3D from "@/components/ScrollReveal3D";
 
 interface GallerySectionProps {
   items: GalleryItem[];
@@ -91,15 +93,20 @@ export default function GallerySection({
           </p>
         </div>
 
-        {/* Grid 4 Kartu Foto dengan Fitur Klik untuk Memperbesar (Lightbox) */}
+        {/* Grid 4 Kartu Foto dengan Fitur 3D Tilt & Klik untuk Memperbesar (Lightbox) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {activeItems.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setSelectedIndex(index)}
-              className="group text-left flex flex-col rounded-3xl bg-slate-900/80 hover:bg-slate-900 border border-white/10 hover:border-[#22d3ee]/60 overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-1.5 focus:outline-none focus:ring-2 focus:ring-[#22d3ee]"
-            >
+            <ScrollReveal3D key={item.id} delayMs={index * 90}>
+              <Tilt3DCard
+                maxTilt={8}
+                glareColor="rgba(34, 211, 238, 0.2)"
+                className="rounded-3xl"
+              >
+                <button
+                  type="button"
+                  onClick={() => setSelectedIndex(index)}
+                  className="group w-full h-full text-left flex flex-col rounded-3xl bg-slate-900/80 hover:bg-slate-900 border border-white/10 hover:border-[#22d3ee]/60 overflow-hidden shadow-xl transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#22d3ee]"
+                >
               {/* Thumbnail Foto Lapangan */}
               <div className="relative h-48 w-full overflow-hidden bg-slate-950">
                 <img
@@ -152,7 +159,9 @@ export default function GallerySection({
                   <ZoomIn className="h-4 w-4 group-hover:scale-110 transition-transform" />
                 </div>
               </div>
-            </button>
+                </button>
+              </Tilt3DCard>
+            </ScrollReveal3D>
           ))}
         </div>
       </div>

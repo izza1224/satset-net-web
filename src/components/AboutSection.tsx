@@ -14,6 +14,8 @@ import {
 import { AboutHighlight, AboutSectionData, SiteSettings } from "@/lib/default-data";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackVisitorEvent } from "@/lib/site-service";
+import Tilt3DCard from "@/components/Tilt3DCard";
+import ScrollReveal3D from "@/components/ScrollReveal3D";
 
 interface AboutSectionProps {
   about: AboutSectionData;
@@ -55,52 +57,54 @@ export default function AboutSection({ about, settings }: AboutSectionProps) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          {/* Kolom Kiri: Foto Profesional Teknisi Fiber Optik + Kartu Badge Melayang */}
-          <div className="lg:col-span-5 relative">
+          {/* Kolom Kiri: Foto Profesional Teknisi Fiber Optik + Kartu Badge Melayang 3D */}
+          <ScrollReveal3D className="lg:col-span-5 relative">
             {/* Aksen Bingkai Dekoratif Belakang */}
             <div className="absolute -top-3 -left-3 sm:-top-5 sm:-left-5 w-36 h-36 rounded-3xl bg-gradient-to-br from-[#1d4ed8] to-[#22d3ee] opacity-20 blur-sm" />
             <div className="absolute -bottom-4 -right-3 sm:-bottom-6 sm:-right-5 w-40 h-40 rounded-3xl bg-gradient-to-br from-[#dc2626] to-[#1d4ed8] opacity-20 blur-sm" />
 
-            <div className="relative rounded-3xl overflow-hidden border-4 border-slate-100 shadow-[0_24px_60px_rgba(15,23,42,0.16)] bg-[#0f172a]">
-              <img
-                src={about.imageUrl}
-                alt={`Tim Teknisi Fiber Optik ${settings.brandName} - ${settings.companyName}`}
-                className="w-full h-[380px] sm:h-[470px] object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/80 via-transparent to-transparent" />
+            <Tilt3DCard maxTilt={7} glareColor="rgba(34, 211, 238, 0.16)" className="preserve-3d">
+              <div className="relative rounded-3xl overflow-hidden border-4 border-slate-100 shadow-[0_24px_60px_rgba(15,23,42,0.16)] bg-[#0f172a]">
+                <img
+                  src={about.imageUrl}
+                  alt={`Tim Teknisi Fiber Optik ${settings.brandName} - ${settings.companyName}`}
+                  className="w-full h-[380px] sm:h-[470px] object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/80 via-transparent to-transparent" />
 
-              {/* Tag Pojok Kanan Atas */}
-              <div className="absolute top-4 right-4 rounded-full bg-[#0f172a]/85 backdrop-blur-md border border-cyan-400/40 px-3.5 py-1.5 text-xs font-extrabold text-[#22d3ee] shadow-lg">
-                {about.floatingBadgeMetric}
-              </div>
-            </div>
-
-            {/* Kartu Badge Melayang di Bawah Foto */}
-            <div className="relative z-10 -mt-12 mx-3 sm:mx-6 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 p-4 sm:p-5 shadow-[0_18px_40px_rgba(15,23,42,0.14)]">
-              <div className="flex items-center gap-3.5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1d4ed8] via-blue-700 to-[#0f172a] text-white shadow-md">
-                  <BadgeCheck className="h-6 w-6 text-[#22d3ee]" />
+                {/* Tag Pojok Kanan Atas */}
+                <div className="absolute top-4 right-4 rounded-full bg-[#0f172a]/85 backdrop-blur-md border border-cyan-400/40 px-3.5 py-1.5 text-xs font-extrabold text-[#22d3ee] shadow-lg">
+                  {about.floatingBadgeMetric}
                 </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-sm sm:text-base font-extrabold text-[#0f172a]">
-                      {about.floatingBadgeTitle}
-                    </span>
-                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
-                    <span className="text-xs font-bold text-[#1d4ed8]">
-                      100% Fiber Optik
-                    </span>
+              </div>
+
+              {/* Kartu Badge Melayang Pop-Out 3D di Bawah Foto */}
+              <div className="pop-3d-lg relative z-10 -mt-12 mx-3 sm:mx-6 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 p-4 sm:p-5 shadow-[0_18px_40px_rgba(15,23,42,0.16)]">
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1d4ed8] via-blue-700 to-[#0f172a] text-white shadow-md">
+                    <BadgeCheck className="h-6 w-6 text-[#22d3ee]" />
                   </div>
-                  <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5">
-                    {about.floatingBadgeSub}
-                  </p>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-sm sm:text-base font-extrabold text-[#0f172a]">
+                        {about.floatingBadgeTitle}
+                      </span>
+                      <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
+                      <span className="text-xs font-bold text-[#1d4ed8]">
+                        100% Fiber Optik
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5">
+                      {about.floatingBadgeSub}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </Tilt3DCard>
+          </ScrollReveal3D>
 
           {/* Kolom Kanan: Profil SATSET.NET, 4 Keunggulan Utama, Kutipan, CTA */}
-          <div className="lg:col-span-7">
+          <ScrollReveal3D delayMs={120} className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#1d4ed8] mb-4">
               <span className="h-2 w-2 rounded-full bg-[#dc2626]" />
               <span>{about.sectionLabel}</span>
@@ -174,7 +178,7 @@ export default function AboutSection({ about, settings }: AboutSectionProps) {
                 <span>{about.ctaButtonText}</span>
               </a>
             </div>
-          </div>
+          </ScrollReveal3D>
         </div>
       </div>
     </section>
