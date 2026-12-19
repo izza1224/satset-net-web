@@ -21,7 +21,7 @@ export default async function HomePage() {
       <VisitorTracker />
       <Navbar settings={siteData.settings} />
 
-      <main className="flex-1">
+      <main className="flex-1 bg-slate-50">
         <HeroSection settings={siteData.settings} />
         <StatsBar
           stats={siteData.stats}
